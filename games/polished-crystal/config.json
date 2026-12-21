@@ -1,0 +1,19 @@
+{
+  "title": "Polished Crystal movesets",
+  "heading": "Polished Crystal",
+  "appName": "Polished Crystal Movesets",
+  "shortName": "PC Dex",
+  "description": "Search all 333 Pokémon and forms in Pokémon Polished Crystal and inspect their stats, abilities, evolutions and movesets.",
+  "accent": "#1d5fa6",
+  "accentDark": "#7fb4ee",
+  "storageKey": "pcrystal-recent",
+  "cachePrefix": "pcrystal-movesets-",
+  "tabs": [
+    "Level",
+    "TM/HM",
+    "Tutor",
+    "Egg"
+  ],
+  "worker": "polished-crystal-dex",
+  "version": 1
+}

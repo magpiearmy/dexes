@@ -1,0 +1,19 @@
+{
+  "title": "Red++ movesets",
+  "heading": "Red++ movesets",
+  "appName": "Red++ Movesets",
+  "shortName": "Red++ Dex",
+  "description": "Search all 208 Pokémon in Pokémon Red++ and inspect their stats, evolutions and level-up movesets.",
+  "accent": "#0f6e56",
+  "accentDark": "#5dcaa5",
+  "storageKey": "redpp-recent",
+  "cachePrefix": "redpp-movesets-",
+  "tabs": [
+    "Level-up",
+    "TM/HM",
+    "Tutor",
+    "Egg"
+  ],
+  "worker": "square-darkness-451d",
+  "version": 20
+}

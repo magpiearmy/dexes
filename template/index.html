@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>%%TITLE%%</title>
+<meta name="theme-color" content="%%ACCENT%%">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="%%SHORT_NAME%%">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--cb:#7f8882;--bg:#fbfbf9;--fg:#1b1f1d;--mu:#5d6760;--cd:#f0f1ee;--bd:#d6d9d4;--ac:%%ACCENT%%;--hl:#ffe08a;--pp:#fff;--tr:#dfe3de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cb:#6c7771;--bg:#141816;--fg:#e8ece9;--mu:#98a39c;--cd:#1f2421;--bd:#343b37;--ac:%%ACCENT_DARK%%;--hl:#6a5300;--pp:#262c29;--tr:#343b37}}
+:root[data-theme="dark"]{--cb:#6c7771;--bg:#141816;--fg:#e8ece9;--mu:#98a39c;--cd:#1f2421;--bd:#343b37;--ac:%%ACCENT_DARK%%;--hl:#6a5300;--pp:#262c29;--tr:#343b37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--bd);z-index:20}
+h1{font:600 19px/1.2 system-ui,sans-serif;margin:0 0 8px}
+input{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:11px 50px 11px 12px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--fg);-webkit-appearance:none;appearance:none;position:relative;z-index:1}
+input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+input:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}
+#n{color:var(--mu);font-size:13px;margin:6px 0 0}
+main{padding:10px 14px 28px;max-width:720px;margin:0 auto}
+article{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+h2{font:600 16px/1.3 system-ui,sans-serif;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding-right:40px}
+h2 .no{color:var(--mu);font-weight:400}
+.nm{font:600 16px/1.3 system-ui,sans-serif}
+.pl{display:inline-block;color:var(--ac);text-decoration:underline;text-underline-offset:2px;line-height:20px;padding:6px 0}
+article{scroll-margin-top:140px;position:relative}
+.flash{animation:fl 1.8s}
+@keyframes fl{0%,65%{outline:2px solid var(--ac)}100%{outline:2px solid transparent}}
+.ty{display:inline-block;font:600 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:4px 7px;border-radius:5px;border:1px solid rgba(0,0,0,.25)}
+.st{margin:8px 0 2px;display:grid;grid-template-columns:auto 34px 1fr;gap:3px 8px;align-items:center;font-size:13px}
+.st[hidden]{display:none}
+.st i{font-style:normal;color:var(--mu)}
+.st b{text-align:right;font-weight:600}
+.st u{display:block;height:8px;border-radius:4px;background:var(--tr);overflow:hidden;text-decoration:none}
+.st u s{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.e{color:var(--mu);font-size:13px;margin:4px 0 8px}
+/* Evolution block: labels in one column, entries aligned in the next. */
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:12px;align-items:baseline;font-size:13px;margin:2px 0 6px;color:var(--mu)}
+.ev i{font-style:normal;font-weight:600;white-space:nowrap}
+.ev span{min-height:20px;padding:6px 0;line-height:20px;overflow-wrap:anywhere}
+.ev span .pl{padding:6px 0;margin:-6px 0} /* 32px tap area without changing row spacing */
+/* The whole tile toggles its learnset; the number+name is the keyboard button. */
+/* Abilities row (games with abilities) */
+.abs{display:flex;flex-wrap:wrap;gap:6px}
+.abb{min-height:32px;padding:4px 10px;border:1px solid var(--cb);border-radius:16px;background:none;color:var(--fg);font:13px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.abb small{color:var(--mu);font-size:12px}
+.abb[aria-expanded="true"],.abb:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}
+.ob>i{align-self:start;padding-top:2px}
+/* Four move tabs (games with egg moves) */
+.tb.t4 button{padding:0 4px}
+@media(max-width:374px){.tb.t4{gap:4px}.tb.t4 button{font-size:12px;flex:1 1 auto;padding:0 6px}.tb.t4 button b{margin-left:3px}}
+article{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tg:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+.ls{cursor:auto}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+#p{position:absolute;z-index:15;width:min(300px,calc(100vw - 16px));box-sizing:border-box;background:var(--pp);color:var(--fg);border:1px solid var(--ac);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#p[hidden]{display:none}
+#p h3{font:600 15px/1.3 system-ui,sans-serif;margin:0 0 6px}
+#p .tg{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+#p .ct{font:600 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:4px 7px;border-radius:5px;border:1px solid var(--mu);color:var(--mu)}
+#p .pr{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+#p dl{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;font-size:13px}
+#p dt{color:var(--mu);font-size:12px}
+#p dd{margin:0;font-weight:600}
+#p p{margin:0 0 4px;font-size:13px}
+.dt{margin:0 0 10px}
+.dt .st{margin:0 0 2px}
+.ob{margin:8px 0 2px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;border-top:1px solid var(--bd);padding-top:8px}
+.ob[hidden]{display:none}
+.ob i{font-style:normal;color:var(--mu);font-weight:600}
+.ob span{overflow-wrap:anywhere}
+.ic{width:15px;height:15px;vertical-align:-3px;margin-right:4px;flex:none}
+.sw{position:relative;background:var(--cd);border-radius:8px}
+#gh{position:absolute;inset:0;box-sizing:border-box;padding:11px 50px 11px 12px;border:1px solid transparent;font:16px system-ui,sans-serif;white-space:pre;overflow:hidden;color:var(--mu);opacity:.75;pointer-events:none}
+#gh span{color:transparent}
+#qx{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#qx:hover,#qx:focus-visible{background:var(--bd);color:var(--fg);outline:none}
+#qx[hidden]{display:none}
+#qx svg{width:18px;height:18px}
+#sg{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:min(50vh,330px);overflow:auto;background:var(--pp);border:1px solid var(--bd);border-radius:8px;list-style:none;margin:0;padding:4px;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#sg[hidden]{display:none}
+#sg li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:15px}
+#sg li[aria-selected="true"]{background:var(--cd)}
+#sg li small{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#sg .sn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sg .sx{display:flex;align-items:center;gap:4px;flex:none}
+#sg .ty{font-size:10px;padding:3px 5px}
+#sg .rc{color:var(--mu);margin-right:6px}
+#sg .rx{width:44px;height:44px;margin:-6px -10px -6px 0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#sg .rx:hover{background:var(--bd);color:var(--fg)}
+#sg .rx svg{width:14px;height:14px}
+.ls{margin-top:4px;padding-top:8px;border-top:1px solid var(--bd)}
+.ls[hidden]{display:none}
+.lh,.lr{display:grid;grid-template-columns:24px minmax(0,1fr) 70px 24px 34px 34px;gap:6px;align-items:center;box-sizing:border-box;padding:0 8px 0 2px}
+.lh{min-height:28px;font-size:11px;color:var(--mu)}
+.lr{width:100%;min-height:44px;border:0;border-top:1px solid var(--bd);background:none;color:var(--fg);font:13px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lr>span:first-child,.lh>span:first-child{text-align:right}
+.lr>span:first-child{color:var(--mu)}
+.lr>span:nth-child(n+5),.lh>span:nth-child(n+5){text-align:right}
+.lr .mnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .ty{display:block;text-align:center;padding:4px 0;letter-spacing:.02em}
+.lr .ic{width:18px;height:18px;margin:0 auto;display:block;vertical-align:baseline}
+.lr.m .mnm{font-weight:600}
+.lr[aria-expanded="true"]{outline:2px solid var(--ac);outline-offset:-2px;border-radius:6px}
+.lr:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.tb{display:flex;gap:6px;margin:0 0 6px}
+.tb button{flex:1 1 0;min-width:0;min-height:44px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--fg);font:600 13px/1.2 system-ui,sans-serif;padding:0 6px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.tb button b{font-weight:400;opacity:.8;margin-left:4px}
+.tb button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.tb button:disabled{opacity:.4;cursor:default}
+.tb button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.lh.x,.lr.x{grid-template-columns:40px minmax(0,1fr) 70px 24px 34px 34px}
+.lh.u,.lr.u{grid-template-columns:0 minmax(0,1fr) 70px 24px 34px 34px}
+/* Narrow phones: move name on its own line, details underneath, so names are not cut off. */
+@media(max-width:374px){.lh,.lr{grid-template-columns:24px 64px 24px 34px 34px minmax(0,1fr);grid-template-areas:"l n n n n n" "l t c p a .";row-gap:3px;padding:5px 8px 5px 2px}.lh{grid-template-areas:"l t c p a .";padding:0 8px 0 2px}.lh>span:nth-child(2){display:none}.lh.x,.lr.x{grid-template-columns:40px 64px 24px 34px 34px minmax(0,1fr)}.lh.u,.lr.u{grid-template-columns:0 64px 24px 34px 34px minmax(0,1fr)}.lr>span:nth-child(1),.lh>span:nth-child(1){grid-area:l}.lr>span:nth-child(2){grid-area:n}.lr>span:nth-child(3),.lh>span:nth-child(3){grid-area:t}.lr>span:nth-child(4),.lh>span:nth-child(4){grid-area:c}.lr>span:nth-child(5),.lh>span:nth-child(5){grid-area:p}.lr>span:nth-child(6),.lh>span:nth-child(6){grid-area:a}.lr .ty{font-size:10px}}
+.lr .mnm small{display:block;color:var(--mu);font-size:11px;font-weight:400;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lr .mnm b{font-weight:inherit;display:block;overflow:hidden;text-overflow:ellipsis}
+#p .src{color:var(--mu);font-size:12px;margin:6px 0 0}
+footer{color:var(--mu);font-size:12px;padding:0 14px 24px;max-width:720px;margin:0 auto}
+article{transition:transform .08s,background-color .12s,border-color .12s,box-shadow .12s}
+article::after{content:"";position:absolute;right:20px;top:23px;width:12px;height:12px;border-right:3px solid var(--mu);border-bottom:3px solid var(--mu);border-radius:0 0 2px 0;transform:rotate(45deg);transition:transform .15s,top .15s;pointer-events:none}
+article.op{border-left:4px solid var(--ac);padding-left:9px}
+article.op::after{transform:rotate(-135deg);top:30px;border-color:var(--ac)}
+@media(hover:hover){article:hover{border-color:var(--ac);box-shadow:0 1px 5px rgba(0,0,0,.1)}article:hover::after{border-color:var(--ac)}}
+article.press{transform:scale(.985);background:var(--tr)}
+@media(prefers-reduced-motion:reduce){article,article::after{transition:none}article.press{transform:none}}
+/* v19: spacing scale, alignment and accessibility fixes */
+header{padding:12px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px}
+h1{grid-column:1;grid-row:1;margin-bottom:10px}
+#n{grid-column:2;grid-row:1;margin:0}
+.sw{grid-column:1/-1;grid-row:2}
+input{border-color:var(--cb)}
+main{padding:12px 16px 32px}
+article{padding:4px 16px 12px;margin:0 0 12px}
+h2{padding-right:28px;column-gap:6px;row-gap:4px}
+h2 .no{font-size:14px;position:relative;top:1px;font-variant-numeric:tabular-nums}
+.tg{gap:5px}
+article::after{top:21px;right:20px;width:10px;height:10px;border-width:0 2.5px 2.5px 0}
+article.op{border-left-width:1px;padding-left:16px;border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+article.op::after{top:26px}
+.ev{grid-template-columns:96px minmax(0,1fr);column-gap:12px;margin:0}
+.ls{margin-top:8px;padding-top:12px}
+.dt{margin:0 0 12px}
+.ob{margin-top:12px;padding-top:12px;gap:6px 12px}
+.tb{margin:0 0 8px;gap:8px}
+.tb button{border-color:var(--cb)}
+.tb button[aria-selected="true"]{border-color:var(--ac)}
+.lh>span:nth-child(3),.lh>span:nth-child(4){text-align:center}
+.lh,.lr{grid-template-columns:24px minmax(0,1fr) 64px 24px 34px 34px;padding:0 4px 0 0}
+.lh.x,.lr.x{grid-template-columns:40px minmax(0,1fr) 64px 24px 34px 34px}
+.lh.u,.lr.u{grid-template-columns:0 minmax(0,1fr) 64px 24px 34px 34px}
+.lh>span:first-child,.lr>span:first-child,.lr>span:nth-child(n+5){font-variant-numeric:tabular-nums}
+@media(max-width:374px){
+.lh,.lr{grid-template-columns:24px 64px minmax(0,1fr) 24px 34px 34px;grid-template-areas:"l n n n n n" "l t . c p a"}
+.lh{grid-template-areas:"l t . c p a"}
+.lh.x,.lr.x{grid-template-columns:40px 64px minmax(0,1fr) 24px 34px 34px}
+.lh.u,.lr.u{grid-template-columns:0 64px minmax(0,1fr) 24px 34px 34px}
+.lr>span:first-child{align-self:start;line-height:1.2}
+.lr{padding:6px 4px 6px 0;row-gap:3px}}
+/* Nothing smaller than 12px */
+.lh,#sg li small,#p dt,.lr .mnm small{font-size:12px}
+.ty{font-size:12px;letter-spacing:.02em;padding:4px 6px}
+.lr .ty{letter-spacing:0;padding:4px 0}
+@media(max-width:374px){.lr .ty{font-size:12px}}
+/* Move details: close button, focus lands in the box */
+#p .px{position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#p .px:hover,#p .px:focus-visible{background:var(--bd);color:var(--fg);outline:none}
+#p .px svg{width:16px;height:16px}
+#p h3{padding-right:36px}
+#p:focus{outline:none}
+/* Footer as short sections */
+footer{padding:0 16px 24px}
+footer details{border-top:1px solid var(--bd);padding:4px 0}
+footer summary{min-height:44px;display:flex;align-items:center;font:600 14px system-ui,sans-serif;color:var(--fg);cursor:pointer}
+footer summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+footer p,footer ul{margin:0 0 10px;font-size:13px;line-height:1.55}
+footer ul{padding-left:18px}
+footer .lg{list-style:none;padding:0;display:grid;gap:6px}
+footer .lg li{display:flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){.flash{animation:fs 1.8s}@keyframes fs{0%,99%{outline:2px solid var(--ac)}100%{outline:0 solid transparent}}}
+</style></head><body>
+<header><h1>%%HEADING%%</h1>
+<div class="sw"><div id="gh" aria-hidden="true"></div><input id="q" type="search" placeholder="Search Pokémon or moves" autocomplete="off" aria-label="Search Pokémon or moves" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg"><button type="button" id="qx" aria-label="Clear search" title="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><ul id="sg" role="listbox" hidden></ul></div>
+<p id="n"></p></header>
+<main id="o"></main>
+<div id="p" role="dialog" aria-labelledby="ph" tabindex="-1" hidden></div>
+<footer>%%FOOTER%%</footer>
+<script>
+const {D,M,E,TM,TU,A}=%%DATA%%;
+const CFG=%%CFG%%;
+const T={Normal:"#a8a878",Fighting:"#c03028",Flying:"#a890f0",Poison:"#a040a0",Ground:"#e0c068",Rock:"#b8a038",Bug:"#a8b820",Ghost:"#705898",Steel:"#b8b8d0",Fire:"#f08030",Water:"#6890f0",Grass:"#78c850",Electric:"#f8d030",Psychic:"#f85888",Ice:"#98d8d8",Dragon:"#7038f8",Dark:"#705848",Fairy:"#ee99ac","???":"#68a090"};
+const fg=h=>{const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return(.299*r+.587*g+.114*b)>150?"#1a1a1a":"#fff"};
+const badge=t=>"<span class=ty style=\"background:"+(T[t]||"#888")+";color:"+fg(T[t]||"#888888")+"\">"+esc(t)+"</span>";
+const o=document.getElementById("o"),n=document.getElementById("n"),q=document.getElementById("q"),p=document.getElementById("p");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+// Record: [name, types, stats(5 or 6), evolves-into, level-up "lv:MOVE,...", info rows, TM idx, tutor idx, egg moves?, abilities?, dex no?]
+const R=D.map((d,i)=>({i:i+1,n:d[0],t:d[1],s:d[2],e:d[3],g:d[5],tm:d[6],tu:d[7],eg:d[8]||[],ab:d[9]||null,no:d[10]||i+1,v:d[4].split(",").map(x=>{const k=x.indexOf(":"),l=x.slice(0,k);return[l==="Evo"?"Evo":+l,x.slice(k+1)]})}));
+// Accuracy -1 means the move never misses.
+const acc=a=>a<0?"—":a;
+const mn=k=>(M[k]||[k.replace(/_/g," ")])[0];
+const IDX={};R.forEach(d=>IDX[d.n]=d.i);
+const NR=new RegExp("(?<![A-Za-z])("+R.map(d=>d.n).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-z])","g");
+const lk=s=>esc(s).replace(NR,m=>"<a class=pl href=\"#m"+IDX[m]+"\" data-i="+IDX[m]+">"+m+"</a>");
+function goTo(i){let a=document.getElementById("m"+i);if(!a||a.hidden){clearQ(false);a=document.getElementById("m"+i)}if(!a)return;a.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});a.classList.remove("flash");void a.offsetWidth;a.classList.add("flash")}
+// Matching ignores case, accents, spaces and punctuation ("mr mime", "farfetchd", "hooh").
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9♀♂]/g,"");
+// Highlight the part of s matching t, mapping the normalised match back to s.
+const hl=(s,t)=>{const nt=norm(t||"");if(!nt)return esc(s);let ns="";const at=[];[...s].forEach((c,i,a)=>{const x=norm(c);const off=a.slice(0,i).join("").length;for(const ch of x){ns+=ch;at.push([off,off+c.length])}});
+ const k=ns.indexOf(nt);if(k<0)return esc(s);const a=at[k][0],b=at[k+nt.length-1][1];return esc(s.slice(0,a))+"<mark>"+esc(s.slice(a,b))+"</mark>"+esc(s.slice(b))};
+// Gen 1 games have one Special stat; later games split it.
+const SL=D[0][2].length===6?["HP","Attack","Defense","Speed","Sp. Atk","Sp. Def"]:["HP","Attack","Defense","Speed","Special"];
+const stats=s=>SL.map((l,k)=>"<i>"+l+"</i><b>"+s[k]+"</b><u><s style=\"width:"+Math.min(100,s[k]/255*100).toFixed(1)+"%\"></s></u>").join("")+"<i>Total</i><b>"+s.reduce((a,b)=>a+b,0)+"</b><span></span>";
+const IC={Physical:["#e8702a",'<path d="M8 3l1.4 3.2 3.4.3-2.6 2.2.8 3.3L8 10.2 5 12l.8-3.3L3.2 6.5l3.4-.3z" fill="#fff"/>'],Special:["#3b7dd8",'<circle cx="8" cy="8" r="3.6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="8" cy="8" r="1.3" fill="#fff"/>'],Status:["#7d838c",'<path d="M4.5 6.3h7M4.5 9.7h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>']};
+const icon=c=>IC[c]?'<svg class="ic" viewBox="0 0 16 16" role="img" aria-label="'+c+'"><rect x="1" y="1" width="14" height="14" rx="4" fill="'+IC[c][0]+'"/>'+IC[c][1]+'</svg>':"";
+// Where each move is taught: TM/HM number and location, and move tutor location.
+const TMK={},TUK={};TM.forEach((x,i)=>{TMK[x[1]]=[x[0],x[2]]});TU.forEach((x,i)=>{TUK[x[0]]=x[1]});
+const TMI=n=>TM[n-1];
+const src=k=>(TMK[k]?"<p class=src>"+TMK[k][0]+" · "+esc(TMK[k][1])+"</p>":"")+(TUK[k]?"<p class=src>Move tutor · "+esc(TUK[k])+"</p>":"");
+let cur=null;
+function closeP(){p.hidden=true;if(cur){cur.setAttribute("aria-expanded","false");cur=null}}
+function openP(b){
+ if(cur===b){closeP();return}
+ closeP();const k=b.dataset.m,m=M[k];
+ if(b.dataset.a){const a=A[b.dataset.a];p.innerHTML="<button type=button class=px aria-label=\"Close ability details\"><svg viewBox=\"0 0 16 16\" aria-hidden=true><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></button><h3 id=ph>"+esc(a[0])+"</h3><p>"+esc(a[1]||"No description.")+"</p>"}
+ else  if(m){const pr=m[7],ef=E[m[6]];
+  p.innerHTML="<button type=button class=px aria-label=\"Close move details\"><svg viewBox=\"0 0 16 16\" aria-hidden=true><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></button><h3 id=ph>"+esc(m[0])+"</h3><div class=tg>"+badge(m[1])+"<span class=ct>"+icon(m[2])+m[2]+"</span>"+(pr?"<span class=\"ct pr\">Priority "+(pr>0?"+":"−")+Math.abs(pr)+"</span>":"")+"</div><dl><div><dt>Power</dt><dd>"+(m[3]>1?m[3]:m[3]==1?"Varies":"—")+"</dd></div><div><dt>Accuracy</dt><dd>"+(m[4]<0?"Never misses":m[4]+"%")+"</dd></div><div><dt>PP</dt><dd>"+m[5]+"</dd></div></dl>"+(pr?"<p>"+(pr>0?"Moves before normal-priority moves, regardless of Speed.":"Moves after normal-priority moves, regardless of Speed.")+"</p>":"")+"<p>"+esc(ef||"No additional effect.")+"</p>"+src(k)}
+ else p.innerHTML="<button type=button class=px aria-label=\"Close move details\"><svg viewBox=\"0 0 16 16\" aria-hidden=true><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></button><h3 id=ph>"+esc(mn(k))+"</h3><p>No data for this move.</p>";
+ p.hidden=false;cur=b;b.setAttribute("aria-expanded","true");
+ const r=b.getBoundingClientRect(),sx=scrollX,sy=scrollY,w=p.offsetWidth,h=p.offsetHeight;
+ let left=Math.min(Math.max(8,r.left+sx),sx+innerWidth-w-8),top=r.bottom+sy+6;
+ const hb=document.querySelector("header").getBoundingClientRect().bottom;if(r.bottom+h+12>innerHeight&&r.top-hb>h+12)top=r.top+sy-h-6;
+ p.style.left=left+"px";p.style.top=top+"px";p.focus({preventScroll:true})
+}
+o.addEventListener("click",e=>{
+ const tb=e.target.closest(".tb>button");if(tb){e.stopPropagation();if(!tb.disabled)setTab(+tb.closest(".ls").dataset.i-1,+tb.dataset.t);return}
+ const b=e.target.closest(".lr,.abb");if(b){e.stopPropagation();openP(b);return}
+ const pl=e.target.closest(".pl");if(pl){e.preventDefault();closeP();goTo(+pl.dataset.i);return}
+ // Anywhere else on the tile (not a link, button or the open drop-down) toggles the learnset.
+ const art=e.target.closest("article");if(art&&!e.target.closest("a,button:not(.tg),.dt,.ls")&&!String(getSelection()))toggleLs(+art.id.slice(1)-1)
+});
+document.addEventListener("click",e=>{if(!p.contains(e.target))closeP()});
+p.addEventListener("click",e=>{if(e.target.closest(".px")){const c=cur;closeP();if(c)c.focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=cur;closeP();if(c)c.focus()}});
+addEventListener("resize",closeP);
+const OPEN=new Set();
+// Cards are built once; a search only shows/hides them. Learnset tables are
+// built lazily, the first time they are opened (or re-built when the search
+// term they highlight has changed).
+let gt=0,curT="";const ART=[];
+// A picked suggestion ("Mew", "Flame Wheel") matches that exact name only; typing goes back to partial matching.
+let PK=null,EX=null;const mt=(x,nt)=>!!nt&&(EX?x===nt:x.includes(nt));
+const lowEG=R.map(d=>d.eg.map(k=>norm(mn(k)))),lowN=R.map(d=>norm(d.n)),lowV=R.map(d=>d.v.map(m=>norm(mn(m[1])))),lowTM=R.map(d=>d.tm.map(n=>norm(mn(TM[n-1][1])))),lowTU=R.map(d=>d.tu.map(n=>norm(mn(TU[n-1][0]))));
+const LH="<div class=lh><span>Lv</span><span>Move</span><span>Type</span><span>Cat</span><span>Pwr</span><span>Acc</span></div>";
+const row=(k,first,sub,nt,t,x)=>{const e=M[k],nm=mn(k);return e?"<button type=button class=\"lr"+(x?" x":"")+(mt(norm(nm),nt)?" m":"")+"\" data-m=\""+esc(k)+"\" aria-expanded=\"false\"><span>"+first+"</span><span class=mnm>"+(sub?"<b>"+hl(nm,mt(norm(nm),nt)?t:"")+"</b><small>"+esc(sub)+"</small>":hl(nm,mt(norm(nm),nt)?t:""))+"</span>"+badge(e[1])+"<span>"+icon(e[2])+"</span><span>"+(e[3]>1?e[3]:e[3]==1?"Var":"—")+"</span><span>"+acc(e[4])+"</span></button>":""};
+const LHX=f=>"<div class=\"lh x\"><span>"+f+"</span><span>Move</span><span>Type</span><span>Cat</span><span>Pwr</span><span>Acc</span></div>";
+const tabRows=(d,t,tab)=>{const nt=norm(t);if(tab===1)return LHX("TM")+d.tm.map(n=>{const x=TMI(n);return row(x[1],x[0],x[2],nt,t,1)}).join("");if(tab===2)return LHX("").replace("lh x","lh u")+d.tu.map(n=>{const x=TU[n-1];return row(x[0],"",x[1],nt,t,1).replace("\"lr x","\"lr u")}).join("");if(tab===3)return LHX("").replace("lh x","lh u")+d.eg.map(k=>row(k,"","",nt,t,1).replace("\"lr x","\"lr u")).join("");return rows(d,t)};
+const rows=(d,t)=>{const nt=norm(t);return LH+d.v.map(m=>{const e=M[m[1]],x=mn(m[1]);return e?"<button type=button class=\"lr"+(mt(norm(x),nt)?" m":"")+"\" data-m=\""+esc(m[1])+"\" aria-expanded=\"false\"><span>"+m[0]+"</span><span class=mnm>"+hl(x,mt(norm(x),nt)?t:"")+"</span>"+badge(e[1])+"<span>"+icon(e[2])+"</span><span>"+(e[3]>1?e[3]:e[3]==1?"Var":"—")+"</span><span>"+acc(e[4])+"</span></button>":""}).join("")};
+// Evolution rows, written "Name (method)"; several methods to the same Pokémon are joined with "or".
+const evGroup=l=>{const o=[];l.forEach(([n,m])=>{const x=o.find(y=>y[0]===n);if(x)x[1].push(m);else o.push([n,[m]])});return o.map(([n,m])=>lk(n)+" ("+esc(m.join(" or "))+")")};
+const evFrom=s=>{const k=s.indexOf(": ");return[s.slice(0,k),s.slice(k+2).replace(/^Level up at Lv (\d+)(?: \((.*)\))?$/,(a,l,c)=>"Lv "+l+(c?", "+c:"")).replace(/^Use an? /,"").replace(/^Level up while knowing /,"Knows ")]};
+const evInto=s=>{const k=s.lastIndexOf(" → ");return[s.slice(k+3),s.slice(0,k)]};
+const evRows=d=>{const f=evGroup(d.g.filter(r=>r[0]==="Evolves from").map(r=>evFrom(r[1]))),t=evGroup(d.e.map(evInto)),row=(l,v)=>"<i>"+l+"</i><span>"+v+"</span>";
+ let h=f.map((v,j)=>row(j?"":"Evolves from",v)).join("");h+=t.length?t.map((v,j)=>row(j?"":"Evolves into",v)).join(""):f.length?"":row("Evolution","Does not evolve");return h};
+// Optional features switch on from the data: the Egg tab when any Pokémon has egg moves, the Abilities row when abilities exist.
+const HAS_EGG=R.some(d=>d.eg.length),TABS=CFG.tabs.slice(0,HAS_EGG?4:3);
+const abRow=d=>d.ab?"<i>Abilities</i><span class=abs>"+d.ab.map((a,j)=>a?"<button type=button class=abb data-a=\""+a+"\" aria-expanded=\"false\">"+esc(A[a][0])+(j===2?" <small>(hidden)</small>":"")+"</button>":"").join("")+"</span>":"";
+function build(){let h="";R.forEach(d=>{const ev=evRows(d);
+  h+="<article id=m"+d.i+"><h2><button type=button class=tg aria-expanded=false aria-controls=ls"+d.i+"><span class=no>#"+String(d.no).padStart(3,"0")+"</span><span class=nm>"+esc(d.n)+"</span></button>"+d.t.map(badge).join("")+"</h2><div class=ev>"+ev+"</div><div class=ls id=ls"+d.i+" data-i="+d.i+" hidden><div class=dt><div class=st>"+stats(d.s)+"</div><dl class=ob>"+abRow(d)+d.g.filter(r=>r[0]!=="Evolves from").map(r=>"<i>"+esc(r[0])+"</i><span>"+esc(r[1])+"</span>").join("")+"</dl></div><div class=\"tb"+(TABS.length>3?" t4":"")+"\" role=tablist aria-label=\"Move list\">"+[d.v.length,d.tm.length,d.tu.length,d.eg.length].slice(0,TABS.length).map((n,j)=>[TABS[j],n]).map((x,j)=>"<button type=button role=tab data-t="+j+" aria-selected="+(j?"false":"true")+" tabindex="+(j?-1:0)+(x[1]?"":" disabled")+">"+x[0]+"<b>"+x[1]+"</b></button>").join("")+"</div><div class=lt role=tabpanel></div></div></article>"});
+ o.innerHTML=h+"<p class=e id=nx hidden>No match. Try part of a move name, like “fang”.</p>";
+ R.forEach(d=>{const a=document.getElementById("m"+d.i);ART.push({a,nm:a.querySelector(".nm"),ls:a.querySelector(".ls"),tgb:a.querySelector(".tg"),lt:a.querySelector(".lt"),tbs:[...a.querySelectorAll(".tb>button")],tab:0,rt:null,hn:""})})}
+function fill(k,t){const x=ART[k],key=x.tab+"|"+t+"|"+EX;if(x.rt!==key){x.lt.innerHTML=tabRows(R[k],t,x.tab);x.rt=key}}
+function setTab(k,j,focus){const x=ART[k];if(focus)x.tbs[j].focus();if(x.tab===j)return;x.tab=j;x.tbs.forEach((b,i)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1});closeP();fill(k,curT)}
+o.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".tb>button");if(!b||!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))return;e.preventDefault();const k=+b.closest(".ls").dataset.i-1,x=ART[k],on=x.tbs.map((b,i)=>b.disabled?-1:i).filter(i=>i>=0);let j=on.indexOf(+b.dataset.t);j=e.key==="Home"?0:e.key==="End"?on.length-1:(j+(e.key==="ArrowRight"?1:-1)+on.length)%on.length;setTab(k,on[j],true)});
+function setOpen(k,op){const x=ART[k];x.ls.hidden=!op;x.a.classList.toggle("op",op);x.tgb.setAttribute("aria-expanded",String(op));if(op)fill(k,curT)}
+function toggleLs(k){const x=ART[k],op=x.ls.hidden;if(op)OPEN.add(k+1);else OPEN.delete(k+1);closeP();setOpen(k,op)}
+// While typing, cards are filtered every frame; opening/building learnsets
+// waits until typing pauses. Learnsets auto-open only for 3+ letter queries.
+let lt=0;
+function goSoon(){cancelAnimationFrame(gt);gt=requestAnimationFrame(()=>go(true))}
+function go(lazy){cancelAnimationFrame(gt);clearTimeout(lt);closeP();const t=q.value.trim().toLowerCase(),nt=norm(t);let c=0;curT=t;const W=[];EX=PK&&PK.s===q.value?PK.t:null;
+ R.forEach((d,k)=>{const x=ART[k],nm=EX==="Move"?false:EX?lowN[k]===nt:lowN[k].includes(nt),mv=EX!=="Pokémon"&&lowV[k].some(v=>mt(v,nt)),show=!nt||nm||mv;
+  if(x.a.hidden===show)x.a.hidden=!show;if(!show)return;c++;
+  const hn=nm?t:"";if(x.hn!==hn){x.nm.innerHTML=hl(d.n,hn);x.hn=hn}
+  W.push([k,OPEN.has(d.i)||(mv&&nt.length>2),mv&&nt.length>2])});
+ const L=()=>W.forEach(([k,op,au])=>{const x=ART[k];if(au&&x.tab&&![0,lowTM,lowTU,lowEG][x.tab][k].some(v=>mt(v,nt)))setTab(k,0);if(x.ls.hidden===op)setOpen(k,op);else if(op)fill(k,t)});
+ if(lazy===true)lt=setTimeout(L,150);else L();
+ document.getElementById("nx").hidden=c>0;
+ n.textContent=c+" of "+R.length+" Pokémon"}
+// Search index: Pokémon, plus every move that at least one Pokémon learns (with its learner count).
+const LC={};R.forEach(d=>d.v.forEach(m=>{const x=mn(m[1]);(LC[x]||(LC[x]=new Set)).add(d.i)}));
+const MT={};Object.values(M).forEach(m=>{MT[m[0]]=m[1]});
+const SI=[];R.forEach(d=>SI.push({t:"Pokémon",s:d.n,d}));Object.keys(LC).sort().forEach(s=>SI.push({t:"Move",s,c:LC[s].size}));SI.forEach(x=>{x.l=norm(x.s);x.w=x.s.split(/[\s-]+/).map(norm)});
+const sg=document.getElementById("sg"),qx=document.getElementById("qx"),gh=document.getElementById("gh");let sa=-1,sl=[],gs="";
+// Recent searches (kept on this device only).
+const RK=CFG.storageKey;let REC=[];try{REC=JSON.parse(localStorage.getItem(RK))||[]}catch(e){}
+function forget(s){REC=REC.filter(x=>x!==s);try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){}if(!q.value.trim())sShow()}
+function remember(s){s=s.trim();if(!s)return;REC=[s,...REC.filter(x=>x.toLowerCase()!==s.toLowerCase())].slice(0,6);try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){}}
+// Inline "ghost" completion of the top suggestion; Tab or → accepts it.
+function ghost(){const v=q.value,x=sa<0&&!sg.hidden&&sl[0]&&sl[0].t!=="Recent"?sl[0].s:"";gs=v&&x.length>v.length&&x.toLowerCase().startsWith(v.toLowerCase())?x:"";gh.innerHTML=gs?"<span>"+esc(v)+"</span>"+esc(gs.slice(v.length)):""}
+function syncX(){qx.hidden=!q.value}
+function sHide(){sg.hidden=true;sl=[];sa=-1;q.setAttribute("aria-expanded","false");q.removeAttribute("aria-activedescendant");ghost()}
+function sMark(){[...sg.children].forEach((li,i)=>li.setAttribute("aria-selected",String(i===sa)));if(sa>=0){q.setAttribute("aria-activedescendant","sg"+sa);sg.children[sa].scrollIntoView({block:"nearest"})}else q.removeAttribute("aria-activedescendant");ghost()}
+const sub=(s,t)=>{let j=0;for(const ch of s)if(ch===t[j]&&++j===t.length)return true;return false};
+const meta=x=>x.t==="Pokémon"?x.d.t.map(badge).join("")+"<small>#"+String(x.d.no).padStart(3,"0")+"</small>":x.t==="Move"?(MT[x.s]?badge(MT[x.s]):"")+"<small>"+x.c+" learner"+(x.c===1?"":"s")+"</small>":"<button type=button class=rx tabindex=-1 data-r=\""+esc(x.s)+"\" aria-label=\"Remove "+esc(x.s)+" from search history\" title=\"Remove from history\"><svg viewBox=\"0 0 16 16\" aria-hidden=true><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></button>";
+function sShow(){const t=q.value.trim().toLowerCase();
+ if(!t){sl=REC.map(s=>({t:"Recent",s}));if(!sl.length||document.activeElement!==q){sHide();return}}
+ else{const tc=norm(t),sc=x=>{const s=x.l;if(!tc)return 9;if(s===tc)return 0;if(s.startsWith(tc))return 1;if(x.w.some(w=>w.startsWith(tc)))return 2;if(s.includes(tc))return 3;return 9};
+  let r=SI.map(x=>[sc(x),x]).filter(a=>a[0]<9);
+  // Typo-tolerant fallback (e.g. "flmthrwr") only when nothing matches directly.
+  if(!r.length&&tc.length>2)r=SI.filter(x=>sub(x.l,tc)).map(x=>[4,x]);
+  sl=r.sort((a,b)=>a[0]-b[0]||(a[1].t===b[1].t?0:a[1].t==="Pokémon"?-1:1)||a[1].s.localeCompare(b[1].s)).slice(0,8).map(a=>a[1]);
+  if(!sl.length||(sl.length===1&&sl[0].l===tc)){sHide();return}}
+ sg.innerHTML=sl.map((x,i)=>"<li role=option id=sg"+i+" data-i="+i+"><span class=sn>"+(x.t==="Recent"?"<span class=rc aria-hidden=true>↺</span>":"")+hl(x.s,t)+"</span><span class=sx>"+meta(x)+"</span></li>").join("");
+ sg.hidden=false;sa=-1;q.setAttribute("aria-expanded","true");sMark()}
+function setQ(v,k){PK=k?{s:v,t:k}:null;q.value=v;remember(v);sHide();syncX();go();scrollTo(0,0)}
+// Recent entries saved from a picked suggestion keep their exact name, so they pick exactly too.
+function sPick(i){const x=sl[i];if(!x)return;const y=x.t==="Recent"?SI.find(z=>z.s===x.s):x;setQ(x.s,y&&y.t)}
+function clearQ(f){q.value="";sHide();syncX();go();scrollTo(0,0);if(f){q.focus();sShow()}}
+sg.addEventListener("pointerdown",e=>e.preventDefault());
+sg.addEventListener("click",e=>{const rx=e.target.closest(".rx");if(rx){e.stopPropagation();forget(rx.dataset.r);return}const li=e.target.closest("li");if(li){sPick(+li.dataset.i);q.blur()}});
+qx.addEventListener("pointerdown",e=>e.preventDefault());
+qx.addEventListener("click",()=>clearQ(true));
+q.addEventListener("keydown",e=>{const k=e.key;
+ if(gs&&((k==="Tab"&&!e.shiftKey)||(k==="ArrowRight"&&q.selectionStart===q.value.length))){e.preventDefault();setQ(gs,sl[0].t);return}
+ if(k==="Escape"){e.preventDefault();e.stopPropagation();if(!sg.hidden)sHide();else if(q.value)clearQ(true);return}
+ if(k==="Enter"){if(!sg.hidden&&sa>=0){e.preventDefault();sPick(sa)}else{sHide();q.blur()}return}
+ if(sg.hidden||!sl.length)return;
+ if(k==="Delete"&&sa>=0&&sl[sa].t==="Recent"){e.preventDefault();const i=sa;forget(sl[i].s);if(sl.length){sa=Math.min(i,sl.length-1);sMark()}return}
+ if(k==="ArrowDown"){e.preventDefault();sa=(sa+1)%sl.length;sMark()}else if(k==="ArrowUp"){e.preventDefault();sa=(sa<=0?sl.length:sa)-1;sMark()}});
+q.addEventListener("input",()=>{PK=null;syncX();sShow();goSoon()});
+const hits=t=>{const nt=norm(t);return !!nt&&R.some((d,k)=>lowN[k].includes(nt)||lowV[k].some(v=>v.includes(nt)))};
+q.addEventListener("change",()=>{if(hits(q.value))remember(q.value)});
+q.addEventListener("focus",sShow);
+document.addEventListener("click",e=>{if(!e.target.closest(".sw"))sHide()});
+build();go();
+document.querySelectorAll("footer .lg li").forEach(li=>li.insertAdjacentHTML("afterbegin",icon(li.dataset.c).replace('role="img"','aria-hidden="true"')));
+addEventListener("pointerdown",e=>{const a=e.target.closest("article");if(a&&!e.target.closest("a,button:not(.tg),.dt,.ls"))a.classList.add("press")});["pointerup","pointercancel","dragstart"].forEach(t=>addEventListener(t,()=>document.querySelectorAll("article.press").forEach(a=>a.classList.remove("press"))));addEventListener("scroll",()=>document.querySelectorAll("article.press").forEach(a=>a.classList.remove("press")),{passive:true});
+</script><script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body></html>

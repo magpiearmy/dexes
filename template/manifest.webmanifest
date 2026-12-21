@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Red++ Movesets",
+  "short_name": "Red++ Dex",
+  "description": "Search all 208 Pokémon in Pokémon Red++ and inspect their stats, evolutions and level-up movesets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfbf9",
+  "theme_color": "#0f6e56",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
