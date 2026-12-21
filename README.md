@@ -21,8 +21,10 @@ games/<game>/
   data.json            all game data in the shared format (see below)
   footer.html          the "How to use / Where to find it / About the data" sections
   icons/               icon-192.png, icon-512.png, icon-512-maskable.png
-  extract.py           (optional) script that regenerates data.json from the game's source
+  extract.py           regenerates data.json from the game's source code
+  curated.json         (optional) wording the source can't supply, read by extract.py
 tools/build.py         combines the template with a game -> dist/<worker>/public/
+tools/dexlib.py        helpers shared by the extractors (e.g. catch-rate wording)
 dist/                  build output (not committed)
 ```
 
@@ -50,6 +52,10 @@ Before each deploy, bump `version` in the game's `config.json`. It becomes the
 service worker's cache name, which is how installed copies pick up the update.
 
 ## How the template adapts to each game
+
+The template contains no game names, places or rules. Everything game-specific
+comes from the game folder: wording and colours from `config.json` and
+`footer.html`, and everything else from `data.json`.
 
 Features appear only when a game's data has them, so one page serves both
 games:
@@ -99,28 +105,43 @@ behind a data check like the ones above, so the other games are unaffected.
 
 ## Updating a game's data
 
-**Polished Crystal**: run the extractor against an unpacked copy of the
-Polished Crystal source (standard build by default, or add `faithful`):
+Every game has an `extract.py` that rebuilds its `data.json` from an unpacked
+copy of the game's source. Run it, then build:
 
 ```sh
-python3 -I games/polished-crystal/extract.py /path/to/polishedcrystal-3.2.3 games/polished-crystal/data.json
-python3 tools/build.py polished-crystal
+python3 -I games/redpp/extract.py /path/to/red++-source games/redpp/data.json            # add "hard" for the Hard ROM
+python3 -I games/polished-crystal/extract.py /path/to/polishedcrystal-3.2.3 games/polished-crystal/data.json   # add "faithful" for that build
+python3 tools/build.py --all
 ```
 
-The extractor reads base stats, learnsets, egg and evolution moves, moves and
-descriptions, TM/HM/tutor lists, abilities, held items, wild data (grass by
-time of day, surfing, fishing, Headbutt, Rock Smash, swarms, Bug-Catching
-Contest, Hidden Grottoes) and gifts, eggs, trades and one-off encounters from
-the map scripts.
+Check `git diff games/*/data.json` before deploying, so you see exactly what changed.
 
-**Red++**: `data.json` is the source of record. It was produced from the Red++
-v3 source in earlier work and has been checked by hand, so edit it directly
-(there is no extractor in this repo yet).
+**Red++** (`games/redpp`): computes base stats, types, catch rates, learnsets,
+evolutions, TM/HM and tutor compatibility, move stats, physical/special split,
+priority, wild grass/cave and surf encounters, Old/Good/Super Rod, Headbutt
+trees, Game Corner prizes, in-game trades and Day-Care families.
+`curated.json` holds what the source doesn't state in words: move effect
+descriptions, area names (e.g. `SEAFOAM_ISLANDS_5` is "Seafoam Islands B4F"),
+gift and one-off encounter notes, and a few spelling fixes. The extractor
+reproduces the dex that was live before it existed.
+
+TM and tutor compatibility follow what the ROM actually gets: each `tmlearn`
+line is one byte, so a number written on the wrong line lands on a different
+TM. The extractor prints a note for each case (for example Growlithe lists TM33
+on the TM25–32 line, so it gets TM25).
+
+**Polished Crystal** (`games/polished-crystal`): computes all of its data,
+including abilities, held items, egg moves, evolution moves, time-of-day
+encounters, fishing, Headbutt and Rock Smash, swarms, the Bug-Catching
+Contest, Hidden Grottoes and the gifts, eggs, trades and one-off encounters in
+the map scripts. Roaming Raikou and Entei are written in by hand.
 
 ## Adding a new game
 
 1. Copy `games/polished-crystal` (or `games/redpp` for a Gen 1 game) to `games/<new-game>`.
-2. Write an `extract.py` that produces `data.json` in the format above.
+2. Write an `extract.py` that produces `data.json` in the format above. Use
+   `tools/dexlib.py` for anything the other dexes already word (such as the
+   catch-rate row), and keep hand-written wording in a `curated.json`.
 3. Set a new `worker`, `storageKey` and `cachePrefix` in `config.json` so it
    never clashes with another dex, and pick its colours and tab labels.
 4. Replace the icons and rewrite `footer.html`.

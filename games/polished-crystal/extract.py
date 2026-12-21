@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
-"""Extract Polished Crystal data for the movesets dex.
+"""Extract Pokémon Polished Crystal data for the movesets dex.
 
-Usage: python3 -I extract.py <polishedcrystal source dir> <out.json> [faithful]
+    python3 -I games/polished-crystal/extract.py <polishedcrystal source dir> games/polished-crystal/data.json [faithful]
+
+Reads the Polished Crystal disassembly (standard build unless "faithful" is given).
 """
-import json, os, re, sys
+import glob
+import json
+import os
+import re
+import sys
 from collections import OrderedDict, defaultdict
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from dexlib import catch_row  # noqa: E402
 
 SRC = sys.argv[1]
 OUT = sys.argv[2]
@@ -492,7 +501,6 @@ def add(sp, form, method, area, level, pct, when=None):
 def parse_wild(path, kind, method):
     cur = None
     slot = 0
-    tod = 0
     lines = [code(l) for l in pre(path)]
     for c in lines:
         m = re.match(r'def_(grass|water)_wildmons\s+(\w+)', c)
@@ -546,7 +554,6 @@ for l in pre(P("data/wild/fish.asm")):
         fish_groups.append(a[2:5])
 fish_consts = [c for c in consts(P("constants/map_data_constants.asm")) if c and c.startswith("FISHGROUP_")] or None
 if not fish_consts:
-    import glob
     for f in glob.glob(P("constants/*.asm")):
         cs = [c for c in consts(f) if c and c.startswith("FISHGROUP_")]
         if cs:
@@ -624,7 +631,6 @@ for l in pre(P("data/wild/treemons.asm")):
     elif c == "db -1":
         part += 1
 tree_consts = []
-import glob
 for f in glob.glob(P("constants/*.asm")):
     cs = [c for c in consts(f) if c and c.startswith("TREEMON_SET_")]
     if cs:
@@ -743,7 +749,6 @@ def pc(x):
 
 def lvtext(levels):
     nums = sorted({l for l in levels if isinstance(l, int)})
-    rng = []
     for l in levels:
         if isinstance(l, tuple) and len(l) == 2 and l[0] != "B":
             nums = sorted(set(nums) | {l[0], l[1]})
@@ -879,8 +884,6 @@ EGGG = {"MONSTER": "Monster", "WATER_1": "Water 1", "BUG": "Bug", "FLYING": "Fly
         "INDETERMINATE": "Amorphous", "WATER_2": "Water 2", "DITTO": "Ditto", "DRAGON": "Dragon", "NONE": "Undiscovered"}
 
 
-def catch_word(c):
-    return "very easy" if c >= 200 else "easy" if c >= 120 else "moderate" if c >= 60 else "hard" if c >= 20 else "very hard"
 
 
 D = []
@@ -896,7 +899,7 @@ for e in ENT:
         g.append(["Breeding", "Egg group" + ("s " if len(eg) > 1 else " ") + " and ".join(eg) + "; " + GENDER[e["gender"]]])
     if e["items"]:
         g.append(["Wild held item", ", ".join(e["items"])])
-    g.append(["Catch rate", str(e["catch"]) + "/255 (" + catch_word(e["catch"]) + " to catch)"])
+    g.append(catch_row(e["catch"]))
     lvs = ([("Evo", e["evomove"])] if e["evomove"] else []) + e["lv"]
     learn = ",".join(str(l) + ":" + m for l, m in lvs)
     tm = sorted(TMIDX[x] for x in dict.fromkeys(e["tmhm"]) if x in TMIDX)
