@@ -15,5 +15,6 @@
     "Egg"
   ],
   "worker": "polished-crystal-dex",
-  "version": 1
+  "address": "pc.dex.astapps.uk",
+  "version": 2
 }

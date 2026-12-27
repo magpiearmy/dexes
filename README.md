@@ -6,8 +6,11 @@ Cloudflare Worker.
 
 | Game | Folder | Worker | Live |
 | --- | --- | --- | --- |
-| Pokémon Red++ (v3) | `games/redpp` | `square-darkness-451d` | https://square-darkness-451d.5vc6b6z69y.workers.dev |
-| Pokémon Polished Crystal 3.2.3 (standard build) | `games/polished-crystal` | `polished-crystal-dex` | https://polished-crystal-dex.5vc6b6z69y.workers.dev |
+| Pokémon Red++ (v3) | `games/redpp` | `square-darkness-451d` | https://rpp.dex.astapps.uk |
+| Pokémon Polished Crystal 3.2.3 (standard build) | `games/polished-crystal` | `polished-crystal-dex` | https://pc.dex.astapps.uk |
+
+The old `<worker>.5vc6b6z69y.workers.dev` addresses still work. There, the page
+shows a note with the new address, taken from `address` in `config.json`.
 
 ## Layout
 
@@ -17,7 +20,7 @@ template/              shared page, service worker and manifest
   sw.js                offline cache (cache name = cachePrefix + version)
   manifest.webmanifest PWA manifest (name, colours and description filled per game)
 games/<game>/
-  config.json          title, colours, tab labels, storage/cache names, worker, version
+  config.json          title, colours, tab labels, storage/cache names, worker, address, version
   data.json            all game data in the shared format (see below)
   footer.html          the "How to use / Where to find it / About the data" sections
   icons/               icon-192.png, icon-512.png, icon-512-maskable.png

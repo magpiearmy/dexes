@@ -37,6 +37,7 @@ def build(game):
     values = {
         "TITLE": cfg["title"], "HEADING": cfg["heading"], "SHORT_NAME": cfg["shortName"],
         "ACCENT": cfg["accent"], "ACCENT_DARK": cfg["accentDark"], "FOOTER": footer,
+        "ADDRESS": cfg["address"],
         "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")),
         "CFG": json.dumps(page_cfg, ensure_ascii=False, separators=(",", ":")),
     }

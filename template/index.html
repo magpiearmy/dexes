@@ -185,10 +185,14 @@ footer ul{padding-left:18px}
 footer .lg{list-style:none;padding:0;display:grid;gap:6px}
 footer .lg li{display:flex;align-items:center;gap:6px}
 @media(prefers-reduced-motion:reduce){.flash{animation:fs 1.8s}@keyframes fs{0%,99%{outline:2px solid var(--ac)}100%{outline:0 solid transparent}}}
+/* Shown only at the old workers.dev address */
+#mv{max-width:688px;margin:12px auto 0;padding:10px 14px;border:1px solid var(--ac);border-radius:10px;font-size:14px;width:calc(100% - 32px);box-sizing:border-box}
+#mv a{color:var(--ac);font-weight:600}
 </style></head><body>
 <header><h1>%%HEADING%%</h1>
 <div class="sw"><div id="gh" aria-hidden="true"></div><input id="q" type="search" placeholder="Search Pokémon or moves" autocomplete="off" aria-label="Search Pokémon or moves" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg"><button type="button" id="qx" aria-label="Clear search" title="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><ul id="sg" role="listbox" hidden></ul></div>
 <p id="n"></p></header>
+<p id="mv" hidden>This dex has moved to <a href="https://%%ADDRESS%%/">%%ADDRESS%%</a>. Open it there and add it to your Home Screen again.</p>
 <main id="o"></main>
 <div id="p" role="dialog" aria-labelledby="ph" tabindex="-1" hidden></div>
 <footer>%%FOOTER%%</footer>
@@ -343,6 +347,8 @@ build();go();
 document.querySelectorAll("footer .lg li").forEach(li=>li.insertAdjacentHTML("afterbegin",icon(li.dataset.c).replace('role="img"','aria-hidden="true"')));
 addEventListener("pointerdown",e=>{const a=e.target.closest("article");if(a&&!e.target.closest("a,button:not(.tg),.dt,.ls"))a.classList.add("press")});["pointerup","pointercancel","dragstart"].forEach(t=>addEventListener(t,()=>document.querySelectorAll("article.press").forEach(a=>a.classList.remove("press"))));addEventListener("scroll",()=>document.querySelectorAll("article.press").forEach(a=>a.classList.remove("press")),{passive:true});
 </script><script>
+// Old links and installed copies still open the workers.dev address, so say where the dex went.
+document.getElementById("mv").hidden=!location.hostname.endsWith(".workers.dev");
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body></html>
